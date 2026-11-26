@@ -1,0 +1,27 @@
+.business-login-page { min-height: 100vh; display: flex; flex-direction: column; }
+.business-login-layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(440px, .9fr); min-height: 670px; }
+.business-login-intro { display: flex; align-items: flex-end; background: linear-gradient(180deg, rgba(5, 36, 27, .18), rgba(5, 36, 27, .92)), url('../assets/images/kashmir-lake.webp') center / cover; color: #fff; }
+.business-login-intro__content { max-width: 720px; padding: 70px clamp(30px, 6vw, 100px); }
+.business-login-intro .business-eyebrow { color: #e7ca85; }
+.business-login-intro h1 { margin: 16px 0; color: #fff; font: 700 clamp(3rem, 5vw, 5rem)/.98 'Cormorant Garamond', serif; }
+.business-login-intro h1 em { color: #e7ca85; font-style: normal; }
+.business-login-intro__content > p:not(.business-eyebrow) { max-width: 500px; color: #e5f0e8; line-height: 1.7; }
+.business-login-intro__benefits { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 30px; font-size: .88rem; }
+.business-login-intro__benefits span { display: flex; align-items: center; gap: 8px; }
+.business-login-intro__benefits i { color: #e7ca85; }
+.business-login-panel { display: grid; place-items: center; padding: 56px clamp(24px, 5vw, 80px); background: #f4f7f4; }
+.business-login-card { width: min(100%, 480px); padding: clamp(26px, 4vw, 42px); background: #fff; border: 1px solid #e0e9e1; border-radius: 18px; box-shadow: 0 14px 42px rgba(21, 57, 38, .1); }
+.business-login-icon { width: 50px; height: 50px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 15px; background: #eaf3ea; color: #1d6844; font-size: 1.15rem; }
+.business-login-card h2 { margin: 8px 0; color: #143c2b; font: 700 clamp(2.6rem, 4vw, 3.2rem)/1 'Cormorant Garamond', serif; }
+.business-login-card__intro { color: #64766d; line-height: 1.6; }
+.business-login-notice { display: flex; gap: 12px; margin: 22px 0; padding: 14px; border-radius: 9px; background: #f3f6ed; color: #4d654e; font-size: .86rem; line-height: 1.55; }
+.business-login-notice i { color: #98772d; margin-top: 3px; }
+.business-login-form { display: grid; gap: 8px; }
+.business-login-form label { margin-top: 8px; color: #284638; font-size: .85rem; font-weight: 700; }
+.business-login-form input { width: 100%; padding: 13px; border: 1px solid #d7e2d9; border-radius: 8px; background: #f6f8f6; color: #65766c; font: inherit; }
+.business-login-submit { width: 100%; margin-top: 16px; opacity: .55; cursor: not-allowed; }
+.business-login-support { display: block; margin-top: 20px; color: #15583e; font-size: .9rem; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+.business-login-register { margin-top: 24px !important; padding-top: 20px; border-top: 1px solid #e1e9e2; color: #64766d; font-size: .9rem; line-height: 1.5; text-align: center; }
+.business-login-register a { color: #15583e; font-weight: 700; }
+@media (max-width: 850px) { .business-login-layout { grid-template-columns: 1fr; min-height: 0; } .business-login-intro__content { padding: 55px 6%; } .business-login-intro h1 { max-width: 620px; } .business-login-panel { padding: 32px 4% 45px; } }
+@media (max-width: 520px) { .business-login-intro__content { padding: 42px 5%; } .business-login-intro h1 { font-size: 3rem; } .business-login-intro__benefits { gap: 12px; font-size: .8rem; } .business-login-card { padding: 26px 20px; } }
