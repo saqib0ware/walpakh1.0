@@ -6731,20 +6731,25 @@ button {
   transition: transform .35s ease;
 }
 
-/* Keep the lettering in the Essence poster artwork visible at every width. */
+/* Fill the Essence image area without the empty bands around the posters. */
 .collection-card--essence .collection-card__media {
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: #0e392b;
 }
 
 .collection-card--essence .collection-card__media img {
   display: block;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .collection-card:hover .collection-card__media img {
   transform: scale(1.045);
+}
+
+.collection-card--essence:hover .collection-card__media img {
+  transform: none;
 }
 
 .collection-card__number,
