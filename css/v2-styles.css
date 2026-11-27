@@ -656,15 +656,15 @@ button {
 }
 
 .image-economy {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, .2), transparent 45%), url('https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=86');
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .2), transparent 45%), url('../assets/images/pahalgam.jpg');
 }
 
 .image-premium {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, .2), transparent 45%), url('https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=900&q=86');
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .2), transparent 45%), url('../assets/images/gondola.png');
 }
 
 .image-luxury {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, .28), transparent 45%), url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=86');
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .28), transparent 45%), url('../assets/images/hotel3.png');
 }
 
 .price-badge {
@@ -6732,13 +6732,19 @@ button {
 }
 
 /* Fill the Essence image area without the empty bands around the posters. */
-.collection-card--essence .collection-card__media {
+.collection-card--essence .collection-card__media,
+.collection-card--signature .collection-card__media,
+.collection-card--royale .collection-card__media,
+.collection-card--honeymoon .collection-card__media {
   height: auto;
   aspect-ratio: 16 / 9;
   background: #0e392b;
 }
 
-.collection-card--essence .collection-card__media img {
+.collection-card--essence .collection-card__media img,
+.collection-card--signature .collection-card__media img,
+.collection-card--royale .collection-card__media img,
+.collection-card--honeymoon .collection-card__media img {
   display: block;
   object-fit: cover;
   object-position: center;
@@ -6748,7 +6754,10 @@ button {
   transform: scale(1.045);
 }
 
-.collection-card--essence:hover .collection-card__media img {
+.collection-card--essence:hover .collection-card__media img,
+.collection-card--signature:hover .collection-card__media img,
+.collection-card--royale:hover .collection-card__media img,
+.collection-card--honeymoon:hover .collection-card__media img {
   transform: none;
 }
 
@@ -7828,6 +7837,17 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Give the illustrated package posters room to read on every screen. */
+.purpose-category .purpose-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.purpose-category .purpose-package-card { grid-template-rows: auto auto auto minmax(42px, auto) auto; }
+.purpose-category .purpose-package-card img { display: block; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 760px) {
+  .purpose-category .purpose-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 390px) {
+  .purpose-category .purpose-cards { grid-template-columns: 1fr; }
 }
 
 .purpose-package-card h3 {
