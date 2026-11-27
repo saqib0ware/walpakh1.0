@@ -270,6 +270,17 @@ function formatCollectionPlans() {
     card.className = `collection-card collection-card--${config.tier} reveal`;
     card.setAttribute('data-package-card', '');
     card.innerHTML = `<div class="collection-card__media"><img src="${imageSrc}" alt="${imageAlt}" loading="lazy" /><span class="collection-card__number">${code}</span><span class="collection-card__duration">${duration}</span></div><div class="collection-card__content"><p class="collection-card__eyebrow">${sourceEyebrow || config.eyebrow}</p><h3>${title}</h3><p class="collection-card__dest"><i class="fa-solid fa-location-dot"></i> ${destination || 'Kashmir'}</p><div class="collection-card__twist"><i class="fa-solid ${twistIcon}"></i><div><strong>Walpakh Twist</strong><span>${twist}</span></div></div><div class="collection-card__amenities">${amenities}</div><button class="collection-itinerary-toggle" type="button" aria-expanded="false"><span>View day-wise itinerary</span><i class="fa-solid fa-chevron-down"></i></button><ol class="collection-itinerary">${itineraryList}</ol></div>`;
+    if (config.tier === 'essence' && image?.dataset.imageHighlight) {
+      const caption = document.createElement('div');
+      const captionTitle = document.createElement('strong');
+      const captionHighlight = document.createElement('span');
+      caption.className = 'collection-card__image-caption';
+      caption.setAttribute('aria-hidden', 'true');
+      captionTitle.textContent = title;
+      captionHighlight.textContent = image.dataset.imageHighlight;
+      caption.append(captionTitle, captionHighlight);
+      $('.collection-card__media', card).append(caption);
+    }
   });
 
   const grid = $(config.grid);

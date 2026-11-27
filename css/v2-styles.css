@@ -1119,7 +1119,7 @@ button {
 }
 
 .offbeat-card--bangus {
-  background-image: url('../assets/images/experiences/gurez-sunrise.jpg');
+  background-image: url('../assets/images/experiences/gurez-sunrise.png');
 }
 
 .offbeat-card--tosamaidan {
@@ -6724,6 +6724,45 @@ button {
   background: #d9e1db;
 }
 
+.collection-card--essence .collection-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 25%, rgba(4, 25, 18, .88) 100%);
+  pointer-events: none;
+}
+
+.collection-card--essence .collection-card__duration {
+  top: 12px;
+  bottom: auto;
+  z-index: 2;
+}
+
+.collection-card__image-caption {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .5);
+}
+
+.collection-card__image-caption strong,
+.collection-card__image-caption span { display: block; }
+
+.collection-card__image-caption strong {
+  font: 700 clamp(22px, 1.7vw, 28px)/1.05 "Cormorant Garamond", serif;
+}
+
+.collection-card__image-caption span {
+  margin-top: 5px;
+  color: #f9e1a4;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 .collection-card__media img {
   width: 100%;
   height: 100%;
@@ -7296,6 +7335,79 @@ button {
   letter-spacing: .09em;
   line-height: 1.3;
   text-transform: uppercase;
+}
+
+/* Adventure and offbeat destinations share one continuous feature. */
+.adventure-purpose.adventure-discovery {
+  display: block;
+  padding: clamp(24px, 3vw, 38px);
+  background: linear-gradient(110deg, rgba(3, 35, 30, .96), rgba(7, 55, 42, .88)), url('../assets/images/camping.png') center / cover;
+}
+
+.adventure-discovery .adventure-purpose__content {
+  max-width: 720px;
+}
+
+.adventure-discovery__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 10px 18px;
+  color: #f6dc97;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.adventure-discovery__places {
+  position: relative;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(232, 199, 110, .3);
+}
+
+.adventure-discovery__places-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+}
+
+.adventure-discovery__places-heading h4 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(22px, 2.5vw, 30px)/1.1 "Cormorant Garamond", serif;
+}
+
+.adventure-discovery__places-heading a {
+  color: #f6dc97;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.adventure-discovery .offbeat-card {
+  min-height: 170px;
+}
+
+.adventure-discovery .offbeat-card strong { font-size: 19px; }
+.adventure-discovery .offbeat-card span { font-size: 11px; }
+
+@media (max-width: 900px) {
+  .adventure-discovery .offbeat-strip__cards {
+    grid-auto-columns: minmax(145px, 32%);
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+  }
+
+  .adventure-discovery .offbeat-card { scroll-snap-align: start; }
+}
+
+@media (max-width: 620px) {
+  .adventure-purpose.adventure-discovery { padding: 26px 20px; }
+  .adventure-discovery__link { margin-left: 0; }
+  .adventure-discovery .offbeat-strip__cards { grid-auto-columns: 45%; }
+  .adventure-discovery .offbeat-card { min-height: 150px; }
 }
 
 .adventure-page {
