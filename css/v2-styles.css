@@ -5193,7 +5193,7 @@ button {
 /* VIP membership advertisement */
 .membership-ad {
   position: relative;
-  padding: 54px 0 0;
+  padding: 54px 0 clamp(32px, 4vw, 56px);
   overflow: hidden;
   background:
     radial-gradient(circle at 14% 6%, rgba(196, 155, 74, .14), transparent 22%),
@@ -6798,6 +6798,35 @@ button {
 .collection-card__content {
   padding: 18px 16px 0;
 }
+
+.package-book-now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 12px 0 16px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #145b3b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+
+.package-book-now:hover { background: #0c412b; color: #fff; }
+.package-book-now:focus-visible { outline: 3px solid #d5a339; outline-offset: 3px; }
+.collection-card--signature .package-book-now { background: #0c6373; }
+.collection-card--royale .package-book-now { background: #71408b; }
+.collection-card--honeymoon .package-book-now { background: #8b2946; }
+.purpose-package-card .package-book-now { margin: 8px 10px 12px; }
+.purpose-category--graduation .package-book-now { background: #572276; }
+.purpose-category--corporate .package-book-now { background: #145078; }
+.purpose-category--group .package-book-now { background: #13676a; }
 
 .collection-card__eyebrow {
   min-height: 19px;

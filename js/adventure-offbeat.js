@@ -49,4 +49,5 @@
     });
 
     adventureSection.insertAdjacentElement('afterend', section);
+    window.addPackageBookingButtons?.(section);
 })();

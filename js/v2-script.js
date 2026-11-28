@@ -278,6 +278,28 @@ function formatCollectionPlans() {
 
 formatCollectionPlans();
 
+/* Booking requests are sent through the site's existing WhatsApp contact. */
+window.addPackageBookingButtons = function addPackageBookingButtons(scope = document) {
+  scope.querySelectorAll('[data-package-card], .purpose-package-card').forEach(card => {
+    if (card.querySelector('.package-book-now')) return;
+    const title = card.querySelector('h3')?.textContent.trim();
+    const code = card.querySelector('.collection-card__number, :scope > span')?.textContent.trim();
+    const container = card.querySelector('.collection-card__content') || card;
+    if (!title || !code) return;
+
+    const message = `Hello Walpakh! I would like to book ${title} (${code}). Please share availability and booking details.`;
+    const link = document.createElement('a');
+    link.className = 'package-book-now';
+    link.href = `https://wa.me/919103672704?text=${encodeURIComponent(message)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', `Book ${title}, ${code}, via WhatsApp (opens in a new tab)`);
+    link.textContent = 'Book Now';
+    container.append(link);
+  });
+};
+window.addPackageBookingButtons();
+
 /* Offbeat destination guide numbering */
 if (document.body.classList.contains('offbeat-page')) {
   $$('.offbeat-grid > article > b').forEach((badge, index) => {
