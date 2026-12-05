@@ -50,4 +50,30 @@
 
     adventureSection.insertAdjacentElement('afterend', section);
     window.addPackageBookingButtons?.(section);
+
+    const filters = document.querySelectorAll('[data-collection-filter]');
+    const assurance = document.querySelector('.adventure-assurance');
+    const updateCollection = () => {
+        const offbeat = window.location.hash === '#offbeat-expeditions';
+        adventureSection.hidden = offbeat;
+        section.hidden = !offbeat;
+        if (assurance) assurance.hidden = offbeat;
+        filters.forEach((filter) => {
+            if ((filter.dataset.collectionFilter === 'offbeat') === offbeat) {
+                filter.setAttribute('aria-current', 'true');
+            } else {
+                filter.removeAttribute('aria-current');
+            }
+        });
+    };
+
+    filters.forEach((filter) => filter.addEventListener('click', (event) => {
+        event.preventDefault();
+        const hash = filter.getAttribute('href');
+        if (window.location.hash !== hash) history.pushState(null, '', hash);
+        updateCollection();
+    }));
+    window.addEventListener('hashchange', updateCollection);
+    window.addEventListener('popstate', updateCollection);
+    updateCollection();
 })();

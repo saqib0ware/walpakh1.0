@@ -6761,6 +6761,26 @@ button {
   transform: none;
 }
 
+.collection-card__price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 5px 16px;
+  border: 1px solid #c8a553;
+  border-radius: 11px;
+  background: linear-gradient(125deg, #103c2c, #1d6040);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(15, 61, 40, .16);
+}
+.collection-card__price-amount { display: grid; gap: 1px; min-width: 0; }
+.collection-card__price strong { color: #ffe39d; font-size: 1.2rem; line-height: 1.1; }
+.collection-card__price small { color: #f5f8f1; font-size: .875rem; line-height: 1.35; }
+.collection-card__price-travellers { display: grid; justify-items: center; gap: 1px; flex-shrink: 0; padding-left: 12px; border-left: 1px solid rgba(255, 227, 157, .35); color: #ffe39d; }
+.collection-card__price-travellers i { font-size: 1rem; }
+.collection-card__price-travellers span { color: #fff; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+
 .collection-card__number,
 .collection-card__duration {
   position: absolute;
@@ -7492,6 +7512,65 @@ button {
 .adventure-hero .container>div i {
   margin-right: 4px;
   color: #f0ce78;
+}
+
+.adventure-filter {
+  padding: 20px 0;
+  background: #f5f7f1;
+  border-bottom: 1px solid #dce7db;
+}
+
+.adventure-filter__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+
+.adventure-filter__options {
+  display: flex;
+  width: min(70vw, 100%);
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid #d7e3d6;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.adventure-filter__options a {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  color: #28523c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.adventure-filter__options a[aria-current="true"] {
+  background: #174c35;
+  color: #fff;
+}
+
+.adventure-filter__options a:focus-visible {
+  outline: 3px solid #bd923b;
+  outline-offset: 2px;
+}
+
+.adventure-page .adventure-itineraries[hidden],
+.adventure-page .adventure-offbeat[hidden],
+.adventure-page .adventure-assurance[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .adventure-filter__inner { flex-direction: column; gap: 10px; }
+  .adventure-filter__options { width: 100%; }
+  .adventure-filter__options a { flex: 1; padding: 10px 12px; }
 }
 
 .adventure-itineraries {

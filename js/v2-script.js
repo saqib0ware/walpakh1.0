@@ -238,7 +238,7 @@ $$('#newsletter-form').forEach(form => {
 
 /* Detailed collection package cards */
 const collectionSettings = {
-  'economy-page': { tier: 'essence', prefix: 'E', selector: '.economy-trip', grid: '.economy-grid', amenities: [['fa-bed', 'Comfort Stay'], ['fa-utensils', 'Breakfast & Dinner'], ['fa-car-side', 'Private Transport'], ['fa-headset', 'Local Support']], eyebrow: 'A gentle introduction to Kashmir' },
+  'economy-page': { tier: 'essence', prefix: 'E', selector: '.economy-trip', grid: '.economy-grid', amenities: [['fa-bed', '3-Star Stay'], ['fa-utensils', 'Breakfast'], ['fa-car-side', 'Transport'], ['fa-headset', 'Local Support']], eyebrow: 'A gentle introduction to Kashmir' },
   'premium-page': { tier: 'signature', prefix: 'S', selector: '.premium-trip', grid: '.premium-grid', amenities: [['fa-hotel', 'Handpicked Stay'], ['fa-utensils', 'Kashmiri Dining'], ['fa-car-side', 'Private Transfers'], ['fa-headset', 'Local Concierge']], eyebrow: 'An elevated Kashmir escape' },
   'honeymoon-packages-page': { tier: 'honeymoon', prefix: 'H', selector: '.honeymoon-package-card', grid: '.honeymoon-package-grid', amenities: [['fa-bed', 'Romantic Stay'], ['fa-utensils', 'Dining'], ['fa-car-side', 'Private Transfers'], ['fa-headset', '24/7 Care']], eyebrow: 'A Kashmir memory, made for two' },
   'offbeat-packages-page': { tier: 'offbeat', prefix: 'OB', selector: '.offbeat-package-card', grid: '.offbeat-package-grid', amenities: [['fa-campground', 'Homestay & Camps'], ['fa-bowl-food', 'Flexible Meals'], ['fa-car-side', '4×4 Transport'], ['fa-person-hiking', 'Local Guide']], eyebrow: 'Remote routes and real Kashmir' }
@@ -259,6 +259,7 @@ function formatCollectionPlans() {
     const duration = (isOffbeat ? $('.offbeat-package-card > div b', card) : config.tier === 'honeymoon' ? $('header b', card) : $('header p', card))?.textContent.trim() || 'Custom duration';
     const destination = isOffbeat ? $('.offbeat-package-card > div p', card)?.textContent.trim() : config.tier === 'essence' ? $('header small', card)?.textContent.trim() : config.tier === 'honeymoon' ? $('.honeymoon-package-card__route', card)?.textContent.trim() : $(':scope > b', card)?.textContent.trim();
     const sourceEyebrow = $('header em', card)?.textContent.trim();
+    const optionsLabel = card.dataset.optionsLabel;
     const itinerary = isOffbeat ? ['Arrive in Srinagar and begin the selected scenic route', `Explore ${title} with a local guide`, 'Return through Kashmir’s mountain landscapes'] : $$('ul li', card).map(item => item.textContent.trim());
     const twist = isOffbeat ? 'Remote valleys, quiet camps and an authentic local pace' : (config.tier === 'honeymoon' ? $('.honeymoon-package-card__details aside span', card) : $('footer', card))?.textContent.replace(/^\s*Twist:\s*/i, '').trim() || 'A thoughtful local moment';
     const imageSrc = image?.getAttribute('src') || 'assets/images/package-economy.jpg';
@@ -270,6 +271,35 @@ function formatCollectionPlans() {
     card.className = `collection-card collection-card--${config.tier} reveal`;
     card.setAttribute('data-package-card', '');
     card.innerHTML = `<div class="collection-card__media"><img src="${imageSrc}" alt="${imageAlt}" loading="lazy" /><span class="collection-card__number">${code}</span><span class="collection-card__duration">${duration}</span></div><div class="collection-card__content"><p class="collection-card__eyebrow">${sourceEyebrow || config.eyebrow}</p><h3>${title}</h3><p class="collection-card__dest"><i class="fa-solid fa-location-dot"></i> ${destination || 'Kashmir'}</p><div class="collection-card__twist"><i class="fa-solid ${twistIcon}"></i><div><strong>Walpakh Twist</strong><span>${twist}</span></div></div><div class="collection-card__amenities">${amenities}</div><button class="collection-itinerary-toggle" type="button" aria-expanded="false"><span>View day-wise itinerary</span><i class="fa-solid fa-chevron-down"></i></button><ol class="collection-itinerary">${itineraryList}</ol></div>`;
+    if (config.tier === 'essence' && card.dataset.price && card.dataset.priceBasis) {
+      const price = document.createElement('div');
+      price.className = 'collection-card__price';
+      const details = document.createElement('div');
+      details.className = 'collection-card__price-amount';
+      const amount = document.createElement('strong');
+      amount.textContent = card.dataset.price;
+      const basis = document.createElement('small');
+      const perPerson = card.dataset.priceBasis.startsWith('per person');
+      basis.textContent = perPerson ? 'per person' : 'total for group';
+      details.append(amount, basis);
+      const count = card.dataset.priceBasis.match(/\d+/)?.[0];
+      price.append(details);
+      if (count) {
+        const travellers = document.createElement('span');
+        travellers.className = 'collection-card__price-travellers';
+        travellers.setAttribute('aria-label', perPerson ? `Minimum ${count} travellers` : `Package for ${count} persons`);
+        const icon = document.createElement('i');
+        icon.className = 'fa-solid fa-users';
+        icon.setAttribute('aria-hidden', 'true');
+        const number = document.createElement('span');
+        number.setAttribute('aria-hidden', 'true');
+        number.textContent = perPerson ? `min. ${count}` : count;
+        travellers.append(icon, number);
+        price.append(travellers);
+      }
+      $('.collection-card__twist', card).before(price);
+    }
+    if (optionsLabel) $('.collection-itinerary-toggle span', card).textContent = `View ${optionsLabel}`;
   });
 
   const grid = $(config.grid);
@@ -312,7 +342,8 @@ $$('.collection-itinerary-toggle').forEach(button => {
     const card = button.closest('.collection-card');
     const expanded = card?.classList.toggle('is-itinerary-open') ?? false;
     button.setAttribute('aria-expanded', String(expanded));
-    $('span', button).textContent = expanded ? 'Hide day-wise itinerary' : 'View day-wise itinerary';
+    const label = card?.dataset.optionsLabel || 'day-wise itinerary';
+    $('span', button).textContent = `${expanded ? 'Hide' : 'View'} ${label}`;
   });
 });
 
