@@ -725,6 +725,26 @@ button {
   margin: 10px 15px 18px;
 }
 
+#packages .package-card--economy .btn--outline {
+  background: #276638;
+  border-color: #276638;
+  color: #fff;
+}
+#packages .package-card--premium .btn--outline {
+  background: #0f5f90;
+  border-color: #0f5f90;
+  color: #fff;
+}
+#packages .package-card--luxury .btn--outline {
+  background: #6636a2;
+  border-color: #6636a2;
+  color: #fff;
+}
+#packages .package-card--economy .btn--outline:hover { background: #1b4e29; }
+#packages .package-card--premium .btn--outline:hover { background: #0b496f; }
+#packages .package-card--luxury .btn--outline:hover { background: #4d287b; }
+#packages .package-card .btn--outline:focus-visible { outline: 3px solid #c69b3c; outline-offset: 3px; }
+
 .honeymoon {
   position: relative;
   color: white;
@@ -6776,11 +6796,28 @@ button {
 }
 .collection-card__price-amount { display: grid; gap: 1px; min-width: 0; }
 .collection-card__price strong { color: #ffe39d; font-size: 1.2rem; line-height: 1.1; }
+.premium-page .collection-card__price strong,
+.royale-page .collection-card__price strong { font-size: 1.05rem; }
 .collection-card__price small { color: #f5f8f1; font-size: .875rem; line-height: 1.35; }
 .collection-card__price-travellers { display: grid; justify-items: center; gap: 1px; flex-shrink: 0; padding-left: 12px; border-left: 1px solid rgba(255, 227, 157, .35); color: #ffe39d; }
 .collection-card__price-travellers i { font-size: 1rem; }
 .collection-card__price-travellers span { color: #fff; font-size: .8rem; font-weight: 700; white-space: nowrap; }
 
+.collection-card--signature .collection-card__price {
+  border-color: #65a8b9;
+  background: linear-gradient(125deg, #073b50, #0c6373);
+  box-shadow: 0 5px 14px rgba(7, 59, 80, .16);
+}
+.collection-card--royale .collection-card__price {
+  border-color: #b890c6;
+  background: linear-gradient(125deg, #48215c, #71408b);
+  box-shadow: 0 5px 14px rgba(72, 33, 92, .18);
+}
+.collection-card--honeymoon .collection-card__price {
+  border-color: #d9a1ad;
+  background: linear-gradient(125deg, #651d37, #8b2946);
+  box-shadow: 0 5px 14px rgba(101, 29, 55, .18);
+}
 .collection-card__number,
 .collection-card__duration {
   position: absolute;
@@ -7949,8 +7986,8 @@ button {
 
 /* Give the illustrated package posters room to read on every screen. */
 .purpose-category .purpose-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.purpose-category .purpose-package-card { grid-template-rows: auto auto auto minmax(42px, auto) auto; }
-.purpose-category .purpose-package-card img { display: block; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.purpose-category .purpose-package-card { display: flex; flex-direction: column; }
+.purpose-category .purpose-package-card img { display: block; flex-shrink: 0; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 760px) {
   .purpose-category .purpose-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -7988,6 +8025,63 @@ button {
 .purpose-package-card p i {
   margin-right: 3px;
   color: #387b4f;
+}
+
+.purpose-category .purpose-package-card h3 { min-height: 0; margin: 12px 12px 6px; font-size: 1.25rem; line-height: 1.1; }
+.purpose-category .purpose-package-card > b { margin: 0 12px 8px; font-size: .875rem; }
+.purpose-category .purpose-package-card > p { min-height: 0; margin: 0 12px 8px; font-size: .875rem; line-height: 1.4; }
+.purpose-category .purpose-package-card .collection-card__price { margin: 4px 12px 10px; }
+.purpose-category--graduation .collection-card__price { border-color: #bd92cc; background: linear-gradient(125deg, #49215e, #672483); }
+.purpose-category--corporate .collection-card__price { border-color: #7baacc; background: linear-gradient(125deg, #0c3b62, #145687); }
+.purpose-category--group .collection-card__price { border-color: #72b4a9; background: linear-gradient(125deg, #074b49, #11736a); }
+.purpose-package-itinerary { margin: 0 12px 8px; color: #294b3a; font-size: .875rem; line-height: 1.5; }
+.purpose-package-itinerary summary { padding: 8px 0; border-top: 1px solid #e3e7dd; cursor: pointer; font-weight: 700; }
+.purpose-package-itinerary summary:focus-visible { outline: 3px solid #c49a42; outline-offset: 2px; }
+.purpose-package-itinerary ul { padding-left: 20px; margin: 2px 0 12px; }
+.purpose-package-itinerary li + li { margin-top: 8px; }
+
+/* Purpose collection cards and their day-by-day itinerary dialog. */
+.purpose-category .purpose-cards { gap: 16px; align-items: stretch; }
+.purpose-category .purpose-package-card { border-radius: 14px; box-shadow: 0 5px 18px rgba(18, 65, 42, .07); }
+.purpose-category .purpose-package-card > span { top: 10px; left: 10px; min-width: 42px; height: 42px; font-size: .75rem; }
+.purpose-category .purpose-package-card h3 { margin: 16px 16px 6px; font-size: 1.35rem; line-height: 1.15; }
+.purpose-category .purpose-package-card > b { align-self: center; margin: 0 16px 10px; color: #597163; }
+.purpose-category .purpose-package-card > p { margin: 0 16px 14px; font-weight: 500; line-height: 1.5; }
+.purpose-category .purpose-package-card .collection-card__price { margin: auto 16px 12px; }
+.purpose-category .purpose-package-itinerary { margin: 0 16px; }
+.purpose-category .purpose-package-itinerary summary { padding: 12px 0; list-style: none; }
+.purpose-category .purpose-package-itinerary summary::-webkit-details-marker { display: none; }
+.purpose-category .purpose-package-itinerary summary::after { content: '\2197'; float: right; font-size: 1rem; }
+.purpose-category .purpose-package-card .package-book-now { margin: 0 16px 16px; }
+
+.purpose-itinerary-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(80vh, 720px);
+  max-height: min(80dvh, 720px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d9e4dc;
+  border-radius: 20px;
+  background: #fffefa;
+  color: #203a2d;
+  box-shadow: 0 24px 80px rgba(0, 24, 15, .3);
+}
+.purpose-itinerary-dialog::backdrop { background: rgba(6, 24, 18, .72); }
+.purpose-itinerary-dialog[open] { display: flex; flex-direction: column; }
+.purpose-itinerary-dialog__header { display: flex; justify-content: space-between; gap: 20px; padding: 24px 28px 20px; background: #103d2b; color: #fff; }
+.purpose-itinerary-dialog__eyebrow { color: #f0cc79; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.purpose-itinerary-dialog__header h2 { margin: 6px 0; color: #fff; font-family: "Cormorant Garamond", serif; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; }
+.purpose-itinerary-dialog__duration { margin: 0; color: #d5e5da; font-size: .9rem; }
+.purpose-itinerary-dialog__close { flex: 0 0 40px; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; background: transparent; color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.purpose-itinerary-dialog__close:focus-visible { outline: 3px solid #f0cc79; outline-offset: 3px; }
+.purpose-itinerary-dialog__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 28px 28px; }
+.purpose-itinerary-dialog__body ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.purpose-itinerary-dialog__body li { padding: 14px 16px; border-left: 3px solid #c7a052; border-radius: 4px 10px 10px 4px; background: #f3f6f1; font-size: 1rem; line-height: 1.6; }
+@media (max-width: 540px) {
+  .purpose-category .purpose-cards { grid-template-columns: 1fr; }
+  .purpose-itinerary-dialog__header { padding: 20px; }
+  .purpose-itinerary-dialog__body { padding: 18px 20px 22px; }
 }
 
 .purpose-package-card footer {

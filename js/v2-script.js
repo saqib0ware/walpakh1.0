@@ -239,8 +239,8 @@ $$('#newsletter-form').forEach(form => {
 /* Detailed collection package cards */
 const collectionSettings = {
   'economy-page': { tier: 'essence', prefix: 'E', selector: '.economy-trip', grid: '.economy-grid', amenities: [['fa-bed', '3-Star Stay'], ['fa-utensils', 'Breakfast'], ['fa-car-side', 'Transport'], ['fa-headset', 'Local Support']], eyebrow: 'A gentle introduction to Kashmir' },
-  'premium-page': { tier: 'signature', prefix: 'S', selector: '.premium-trip', grid: '.premium-grid', amenities: [['fa-hotel', 'Handpicked Stay'], ['fa-utensils', 'Kashmiri Dining'], ['fa-car-side', 'Private Transfers'], ['fa-headset', 'Local Concierge']], eyebrow: 'An elevated Kashmir escape' },
-  'honeymoon-packages-page': { tier: 'honeymoon', prefix: 'H', selector: '.honeymoon-package-card', grid: '.honeymoon-package-grid', amenities: [['fa-bed', 'Romantic Stay'], ['fa-utensils', 'Dining'], ['fa-car-side', 'Private Transfers'], ['fa-headset', '24/7 Care']], eyebrow: 'A Kashmir memory, made for two' },
+  'premium-page': { tier: 'signature', prefix: 'S', selector: '.premium-trip', grid: '.premium-grid', amenities: [['fa-hotel', '4-Star Stay'], ['fa-utensils', 'Breakfast'], ['fa-car-side', 'Transport'], ['fa-headset', 'Local Support']], eyebrow: 'An elevated Kashmir escape' },
+  'honeymoon-packages-page': { tier: 'honeymoon', prefix: 'H', selector: '.honeymoon-package-card', grid: '.honeymoon-package-grid', amenities: [['fa-bed', 'Romantic Stay'], ['fa-utensils', 'Breakfast'], ['fa-car-side', 'Private Transfers'], ['fa-headset', 'Guest Support']], eyebrow: 'A Kashmir memory, made for two' },
   'offbeat-packages-page': { tier: 'offbeat', prefix: 'OB', selector: '.offbeat-package-card', grid: '.offbeat-package-grid', amenities: [['fa-campground', 'Homestay & Camps'], ['fa-bowl-food', 'Flexible Meals'], ['fa-car-side', '4×4 Transport'], ['fa-person-hiking', 'Local Guide']], eyebrow: 'Remote routes and real Kashmir' }
 };
 
@@ -271,7 +271,7 @@ function formatCollectionPlans() {
     card.className = `collection-card collection-card--${config.tier} reveal`;
     card.setAttribute('data-package-card', '');
     card.innerHTML = `<div class="collection-card__media"><img src="${imageSrc}" alt="${imageAlt}" loading="lazy" /><span class="collection-card__number">${code}</span><span class="collection-card__duration">${duration}</span></div><div class="collection-card__content"><p class="collection-card__eyebrow">${sourceEyebrow || config.eyebrow}</p><h3>${title}</h3><p class="collection-card__dest"><i class="fa-solid fa-location-dot"></i> ${destination || 'Kashmir'}</p><div class="collection-card__twist"><i class="fa-solid ${twistIcon}"></i><div><strong>Walpakh Twist</strong><span>${twist}</span></div></div><div class="collection-card__amenities">${amenities}</div><button class="collection-itinerary-toggle" type="button" aria-expanded="false"><span>View day-wise itinerary</span><i class="fa-solid fa-chevron-down"></i></button><ol class="collection-itinerary">${itineraryList}</ol></div>`;
-    if (config.tier === 'essence' && card.dataset.price && card.dataset.priceBasis) {
+    if (['essence', 'signature', 'honeymoon'].includes(config.tier) && card.dataset.price && card.dataset.priceBasis) {
       const price = document.createElement('div');
       price.className = 'collection-card__price';
       const details = document.createElement('div');
@@ -280,7 +280,7 @@ function formatCollectionPlans() {
       amount.textContent = card.dataset.price;
       const basis = document.createElement('small');
       const perPerson = card.dataset.priceBasis.startsWith('per person');
-      basis.textContent = perPerson ? 'per person' : 'total for group';
+      basis.textContent = perPerson ? 'per person' : card.dataset.priceBasis.startsWith('per couple') ? 'per couple' : 'total for group';
       details.append(amount, basis);
       const count = card.dataset.priceBasis.match(/\d+/)?.[0];
       price.append(details);
@@ -329,6 +329,41 @@ window.addPackageBookingButtons = function addPackageBookingButtons(scope = docu
   });
 };
 window.addPackageBookingButtons();
+
+/* Keep purpose-package cards compact while preserving a no-JavaScript fallback. */
+if (document.querySelector('.purpose-package-itinerary') && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'purpose-itinerary-dialog';
+  dialog.setAttribute('aria-labelledby', 'purpose-itinerary-title');
+  dialog.innerHTML = '<div class="purpose-itinerary-dialog__header"><div><span class="purpose-itinerary-dialog__eyebrow">Your journey, day by day</span><h2 id="purpose-itinerary-title"></h2><p class="purpose-itinerary-dialog__duration"></p></div><button type="button" class="purpose-itinerary-dialog__close" aria-label="Close itinerary">&times;</button></div><div class="purpose-itinerary-dialog__body"></div>';
+  document.body.append(dialog);
+  const title = dialog.querySelector('h2');
+  const duration = dialog.querySelector('.purpose-itinerary-dialog__duration');
+  const content = dialog.querySelector('.purpose-itinerary-dialog__body');
+  const close = dialog.querySelector('.purpose-itinerary-dialog__close');
+  let opener;
+
+  document.querySelectorAll('.purpose-package-itinerary summary').forEach(summary => {
+    summary.setAttribute('aria-haspopup', 'dialog');
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      const card = summary.closest('.purpose-package-card');
+      const itinerary = summary.parentElement.querySelector('ul');
+      if (!card || !itinerary) return;
+      opener = summary;
+      title.textContent = card.querySelector('h3').textContent.trim();
+      duration.textContent = card.querySelector(':scope > b').textContent.trim();
+      content.replaceChildren(itinerary.cloneNode(true));
+      dialog.showModal();
+      close.focus();
+    });
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => opener?.focus());
+}
 
 /* Offbeat destination guide numbering */
 if (document.body.classList.contains('offbeat-page')) {
