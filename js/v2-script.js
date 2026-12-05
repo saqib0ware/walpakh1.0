@@ -330,6 +330,37 @@ window.addPackageBookingButtons = function addPackageBookingButtons(scope = docu
 };
 window.addPackageBookingButtons();
 
+/* Show the selected purpose collection and honour links from the home page. */
+const purposeFilters = document.querySelectorAll('[data-purpose-filter]');
+if (purposeFilters.length) {
+  const categories = Array.from(document.querySelectorAll('.purpose-category'));
+  const validPurposes = new Set(Array.from(purposeFilters, filter => filter.dataset.purposeFilter));
+  let selectedPurpose = validPurposes.has(location.hash.slice(1)) ? location.hash.slice(1) : 'school';
+  const updatePurpose = () => {
+    categories.forEach(category => { category.hidden = category.id !== selectedPurpose; });
+    purposeFilters.forEach(filter => {
+      if (filter.dataset.purposeFilter === selectedPurpose) filter.setAttribute('aria-current', 'true');
+      else filter.removeAttribute('aria-current');
+    });
+  };
+  purposeFilters.forEach(filter => filter.addEventListener('click', event => {
+    event.preventDefault();
+    selectedPurpose = filter.dataset.purposeFilter;
+    if (location.hash !== filter.getAttribute('href')) history.pushState(null, '', filter.getAttribute('href'));
+    updatePurpose();
+  }));
+  const syncPurpose = () => {
+    const purpose = location.hash.slice(1);
+    if (validPurposes.has(purpose)) selectedPurpose = purpose;
+    else if (!purpose) selectedPurpose = 'school';
+    else return;
+    updatePurpose();
+  };
+  window.addEventListener('hashchange', syncPurpose);
+  window.addEventListener('popstate', syncPurpose);
+  updatePurpose();
+}
+
 /* Keep purpose-package cards compact while preserving a no-JavaScript fallback. */
 if (document.querySelector('.purpose-package-itinerary') && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
   const dialog = document.createElement('dialog');
