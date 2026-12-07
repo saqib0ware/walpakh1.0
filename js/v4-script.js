@@ -384,48 +384,38 @@ if (customTripForm) {
     builderSections.forEach(section => customStepObserver.observe(section));
   }
 
+  function openCustomBooking() {
+    updateCustomSummary();
+    const adults = adultsInput?.value || '';
+    const children = childrenInput?.value || '';
+    const exactCount = /^\d+$/.test(adults) && /^\d+$/.test(children) ? Number(adults) + Number(children) : '';
+    window.openBookingDialog?.({
+      title: 'Your Custom Kashmir Trip',
+      name: $('#custom-name')?.value.trim(),
+      contact: $('#custom-phone')?.value.trim(),
+      email: $('#custom-email')?.value.trim(),
+      date: arrivalInput?.value,
+      travellers: exactCount || '',
+      details: [
+        ['Dates', $('#summary-dates')?.textContent],
+        ['Travellers', $('#summary-travellers')?.textContent],
+        ['Travel style', travellerTypeInput?.value],
+        ['Arrival / departure point', $('#custom-arrival-point')?.value],
+        ['Places', selectedValues('places').join(', ')],
+        ['Experiences', selectedValues('activities').join(', ')],
+        ['Stay', [selectedRadio('stay'), selectedRadio('comfort')].filter(Boolean).join(' · ')],
+        ['Transport', selectedRadio('transport')],
+        ['Food', selectedValues('food').join(', ')],
+        ['Extra experience', $('#custom-extra-experience')?.value.trim()],
+        ['Notes', $('#custom-notes')?.value.trim()],
+        ['Preferred contact', $('#custom-contact-method')?.value]
+      ]
+    });
+  }
+  $('#custom-booking-open')?.addEventListener('click', openCustomBooking);
   customTripForm.addEventListener('submit', event => {
     event.preventDefault();
-    if (!customTripForm.reportValidity()) {
-      showToast('Please complete the required trip and contact details.');
-      return;
-    }
-
-    if (!selectedValues('places').length) {
-      showToast('Choose at least one Kashmir destination for your custom trip.');
-      $('#places')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    const submitButton = $('.custom-submit', customTripForm);
-    const originalText = submitButton?.innerHTML || '';
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.innerHTML = '<i class="fa-solid fa-circle-check"></i> Trip Request Prepared';
-    }
-
-    const draft = {
-      dates: $('#summary-dates')?.textContent || '',
-      travellers: $('#summary-travellers')?.textContent || '',
-      travellerType: travellerTypeInput?.value || '',
-      places: selectedValues('places'),
-      activities: selectedValues('activities'),
-      stay: [selectedRadio('stay'), selectedRadio('comfort')].filter(Boolean),
-      transport: selectedRadio('transport'),
-      food: selectedValues('food'),
-      extraExperience: $('#custom-extra-experience')?.value.trim() || '',
-      preferredContact: $('#custom-contact-method')?.value || ''
-    };
-    try { sessionStorage.setItem('walpakhCustomTripDraft', JSON.stringify(draft)); } catch (error) { /* Storage is optional. */ }
-
-    showToast('Your custom trip request is ready. We’ll connect this form to the booking backend next.');
-    $('#custom-summary')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    window.setTimeout(() => {
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.innerHTML = originalText;
-      }
-    }, 3000);
+    openCustomBooking();
   });
 
   updateCustomSummary();

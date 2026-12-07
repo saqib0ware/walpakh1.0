@@ -308,24 +308,35 @@ function formatCollectionPlans() {
 
 formatCollectionPlans();
 
-/* Booking requests are sent through the site's existing WhatsApp contact. */
+/* Open a booking form for each package; enquiries continue through WhatsApp. */
 window.addPackageBookingButtons = function addPackageBookingButtons(scope = document) {
   scope.querySelectorAll('[data-package-card], .purpose-package-card').forEach(card => {
-    if (card.querySelector('.package-book-now')) return;
+    if (card.querySelector('.package-actions')) return;
     const title = card.querySelector('h3')?.textContent.trim();
     const code = card.querySelector('.collection-card__number, :scope > span')?.textContent.trim();
     const container = card.querySelector('.collection-card__content') || card;
     if (!title || !code) return;
 
-    const message = `Hello Walpakh! I would like to book ${title} (${code}). Please share availability and booking details.`;
+    const actions = document.createElement('div');
+    actions.className = 'package-actions';
+    const book = document.createElement('button');
+    book.className = 'package-book-now';
+    book.type = 'button';
+    book.setAttribute('aria-label', `Open booking form for ${title}, ${code}`);
+    book.textContent = 'Book Now';
+    book.addEventListener('click', () => window.openBookingDialog?.({ title, code }));
+
+    const message = `Hello Walpakh! I have a question about ${title} (${code}). Please share more details.`;
     const link = document.createElement('a');
-    link.className = 'package-book-now';
+    link.className = 'package-enquiry';
     link.href = `https://wa.me/919103672704?text=${encodeURIComponent(message)}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `Book ${title}, ${code}, via WhatsApp (opens in a new tab)`);
-    link.textContent = 'Book Now';
-    container.append(link);
+    link.setAttribute('aria-label', `Enquire about ${title}, ${code}, via WhatsApp (opens in a new tab)`);
+    link.title = 'Enquire on WhatsApp';
+    link.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+    actions.append(book, link);
+    container.append(actions);
   });
 };
 window.addPackageBookingButtons();

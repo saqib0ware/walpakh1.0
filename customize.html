@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="css/v4-styles.css" />
+  <link rel="stylesheet" href="css/booking-dialog.css" />
 </head>
 
 <body class="customize-page">
@@ -296,8 +297,7 @@
                 contacted by Walpakh regarding this custom trip request.</span></label>
             <button class="btn btn--primary btn--block custom-submit" type="submit"><i
                 class="fa-solid fa-wand-magic-sparkles"></i> Build & Request My Trip</button>
-            <p class="custom-submit-note">No payment is collected on this page. Your preferences are sent as a trip
-              request for confirmation.</p>
+            <p class="custom-submit-note">Review your preferences in the booking form. Online submission and payment are coming soon.</p>
           </section>
         </form>
 
@@ -331,7 +331,7 @@
               <div class="summary-list"><small>Food</small>
                 <p id="summary-food">Breakfast</p>
               </div>
-              <a class="btn btn--outline btn--block" href="#book">Complete Booking Request</a>
+              <button class="btn btn--outline btn--block" id="custom-booking-open" type="button">Complete Booking Request</button>
             </div>
           </div>
           <div class="planner-assurance">
@@ -400,7 +400,7 @@
 
   <button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
   <div class="toast" role="status" aria-live="polite"></div>
-  <script src="js/v4-script.js"></script>
+  <script src="js/booking-dialog.js"></script><script src="js/v4-script.js"></script>
 </body>
 
 </html>
