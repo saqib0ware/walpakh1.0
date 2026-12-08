@@ -9,26 +9,26 @@
     if (heroTitle) heroTitle.innerHTML = 'Adventure, Camping & <span>Offbeat Collection</span>';
 
     const offbeatPlans = [
-        ['OB01', 'Gurez & Tulail Wilderness', '7 Days / 6 Nights', 'Srinagar · Razdan · Gurez · Dawar · Tulail', 'assets/images/experiences/gurez-sunrise.png', 'A high-valley journey through Gurez and Tulail'],
-        ['OB02', 'Warwan Valley Expedition', '7 Days / 6 Nights', 'Srinagar · Daksum · Sinthan · Warwan Villages', 'assets/images/camping.png', 'Village camps and the wild Warwan valley'],
+        ['OB01', 'Gurez & Tulail Wilderness', '7 Days / 6 Nights', 'Srinagar · Razdan · Gurez · Dawar · Tulail', 'assets/optimized/experiences/gurez-sunrise.webp', 'A high-valley journey through Gurez and Tulail'],
+        ['OB02', 'Warwan Valley Expedition', '7 Days / 6 Nights', 'Srinagar · Daksum · Sinthan · Warwan Villages', 'assets/optimized/camping.webp', 'Village camps and the wild Warwan valley'],
         ['OB03', 'Bangus Valley Expedition', '6 Days / 5 Nights', 'Srinagar · Kupwara · Bangus Valley', 'assets/images/pahalgam.jpg', 'Flower-filled meadows far beyond the usual route'],
         ['OB04', 'Lolab Valley Hidden Kashmir', '6 Days / 5 Nights', 'Srinagar · Lolab · Forest Villages · Meadows', 'assets/images/package-economy.jpg', 'Quiet homestays, forest walks and village life'],
         ['OB05', 'Keran Border Valley', '5 Days / 4 Nights', 'Srinagar · Kupwara · Keran', 'assets/images/gulmarg.jpg', 'A slow river-valley escape on Kashmir’s northern edge'],
-        ['OB06', 'Machil Valley Adventure', '6 Days / 5 Nights', 'Kupwara · Machil · Village Trails', 'assets/images/camping.png', 'Remote mountain roads and local village trails'],
-        ['OB07', 'Daksum – Kishtwar Trail', '7 Days / 6 Nights', 'Daksum · Sinthan · High-Altitude Trails', 'assets/images/trekking.png', 'A scenic crossing for dedicated trail lovers'],
-        ['OB08', 'Aharbal – Kausarnag Trek', '7 Days / 5 Nights', 'Aharbal · Alpine Trails · Kausarnag', 'assets/images/river-rafting.png', 'Waterfalls, alpine lakes and an unforgettable trek'],
+        ['OB06', 'Machil Valley Adventure', '6 Days / 5 Nights', 'Kupwara · Machil · Village Trails', 'assets/optimized/camping.webp', 'Remote mountain roads and local village trails'],
+        ['OB07', 'Daksum – Kishtwar Trail', '7 Days / 6 Nights', 'Daksum · Sinthan · High-Altitude Trails', 'assets/optimized/trekking.webp', 'A scenic crossing for dedicated trail lovers'],
+        ['OB08', 'Aharbal – Kausarnag Trek', '7 Days / 5 Nights', 'Aharbal · Alpine Trails · Kausarnag', 'assets/optimized/river-rafting.webp', 'Waterfalls, alpine lakes and an unforgettable trek'],
         ['OB09', 'Tarsar – Marsar Trek', '6 Days / 5 Nights', 'Aru · Alpine Lakes · Tarsar · Marsar', 'assets/images/sonamarg.jpg', 'Classic Kashmir lake trekking with camp nights'],
         ['OB10', 'Kashmir Great Lakes Lite', '7 Days / 6 Nights', 'Selected Lakes · Alpine Meadows', 'assets/images/sonamarg.jpg', 'A gentler way to experience Kashmir’s high lakes'],
-        ['OB11', 'Doodhpathri – Tosamaidan', '6 Days / 5 Nights', 'Doodhpathri · Tosamaidan Meadows', 'assets/images/trekking.png', 'Meadows, hidden trails and wide-open camping'],
+        ['OB11', 'Doodhpathri – Tosamaidan', '6 Days / 5 Nights', 'Doodhpathri · Tosamaidan Meadows', 'assets/optimized/trekking.webp', 'Meadows, hidden trails and wide-open camping'],
         ['OB12', 'Lolab – Bangus Traverse', '7 Days / 6 Nights', 'Lolab · Forests · Villages · Bangus', 'assets/images/pahalgam.jpg', 'A deep dive into North Kashmir’s quiet valleys'],
-        ['OB13', 'Gurez – Tulail Trekking Circuit', '8 Days / 7 Nights', 'Gurez · Dawar · Tulail Villages', 'assets/images/experiences/gurez-sunrise.png', 'Village culture and long Himalayan river walks'],
+        ['OB13', 'Gurez – Tulail Trekking Circuit', '8 Days / 7 Nights', 'Gurez · Dawar · Tulail Villages', 'assets/optimized/experiences/gurez-sunrise.webp', 'Village culture and long Himalayan river walks'],
         ['OB14', 'Remote Villages of Kashmir', '8 Days / 7 Nights', 'Lolab · Keran · Machil · Kupwara', 'assets/images/package-economy.jpg', 'Unhurried homestays with local stories'],
-        ['OB15', 'Kokernag – Daksum Nature Trail', '5 Days / 4 Nights', 'Kokernag · Daksum · Forest Trails', 'assets/images/river-rafting.png', 'Springs, forests and easy-going nature days'],
+        ['OB15', 'Kokernag – Daksum Nature Trail', '5 Days / 4 Nights', 'Kokernag · Daksum · Forest Trails', 'assets/optimized/river-rafting.webp', 'Springs, forests and easy-going nature days'],
         ['OB16', 'Margan Top – Warwan Adventure', '7 Days / 6 Nights', 'Daksum · Sinthan · Margan Top · Warwan', 'assets/images/gulmarg.jpg', 'High passes, remote meadows and campfire evenings'],
-        ['OB17', 'Sinthan – Daksum Trek & Camp', '6 Days / 5 Nights', 'Sinthan · Daksum · Mountain Trails', 'assets/images/camping.png', 'A focused trekking escape with wilderness camps'],
-        ['OB18', 'Gurez – Razdan – Bandipora', '6 Days / 5 Nights', 'Razdan Pass · Gurez · Dawar · Bandipora', 'assets/images/experiences/gurez-sunrise.png', 'A road-and-trail adventure through North Kashmir'],
+        ['OB17', 'Sinthan – Daksum Trek & Camp', '6 Days / 5 Nights', 'Sinthan · Daksum · Mountain Trails', 'assets/optimized/camping.webp', 'A focused trekking escape with wilderness camps'],
+        ['OB18', 'Gurez – Razdan – Bandipora', '6 Days / 5 Nights', 'Razdan Pass · Gurez · Dawar · Bandipora', 'assets/optimized/experiences/gurez-sunrise.webp', 'A road-and-trail adventure through North Kashmir'],
         ['OB19', 'Ultimate Unexplored Kashmir', '10 Days / 9 Nights', 'Doodhpathri · Daksum · Warwan · Gurez · Tulail', 'assets/images/sonamarg.jpg', 'A complete route through Kashmir’s wild side'],
-        ['OB20', 'Grand Offbeat Kashmir Expedition', '13 Days / 12 Nights', 'Doodhpathri · Tosamaidan · Warwan · Gurez · Tulail', 'assets/images/mapp.png', 'The signature journey for true offbeat explorers']
+        ['OB20', 'Grand Offbeat Kashmir Expedition', '13 Days / 12 Nights', 'Doodhpathri · Tosamaidan · Warwan · Gurez · Tulail', 'assets/optimized/mapp.webp', 'The signature journey for true offbeat explorers']
     ];
 
     const section = document.createElement('section');

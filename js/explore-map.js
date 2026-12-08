@@ -64,7 +64,7 @@
     },
     {
       id: "dal-lake", name: "Dal Lake, Srinagar", category: "lake", x: 14.1, y: 36.7,
-      best: "Apr-Oct", image: "assets/images/hotel3.png", desc: "A signature Srinagar setting of houseboats, shikara rides and mountain-framed waters.",
+      best: "Apr-Oct", image: "assets/optimized/hotel3.webp", desc: "A signature Srinagar setting of houseboats, shikara rides and mountain-framed waters.",
       highlights: ["Shikara rides", "Houseboats", "Lakeside views"]
     },
     {
@@ -79,12 +79,12 @@
     },
     {
       id: "mata-vaishno-devi", name: "Mata Vaishno Devi", category: "heritage", x: 26.1, y: 74.1,
-      best: "Mar-Jun | Sep-Nov", image: "assets/images/honeymoon.png", desc: "A major pilgrimage destination in the foothills of the Trikuta Mountains.",
+      best: "Mar-Jun | Sep-Nov", image: "assets/optimized/honeymoon.webp", desc: "A major pilgrimage destination in the foothills of the Trikuta Mountains.",
       highlights: ["Pilgrimage route", "Hillside views", "Katra gateway"]
     },
     {
       id: "bahu-fort", name: "Bahu Fort, Jammu", category: "heritage", x: 39.9, y: 83,
-      best: "Oct-Mar", image: "assets/images/hotel2.png", desc: "A historic fort overlooking Jammu's Tawi River landscape.",
+      best: "Oct-Mar", image: "assets/optimized/hotel2.webp", desc: "A historic fort overlooking Jammu's Tawi River landscape.",
       highlights: ["Historic fort", "Tawi views", "Jammu heritage"]
     },
     {

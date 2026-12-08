@@ -660,11 +660,11 @@ button {
 }
 
 .image-premium {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, .2), transparent 45%), url('../assets/images/gondola.png');
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .2), transparent 45%), url('../assets/optimized/gondola.webp');
 }
 
 .image-luxury {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, .28), transparent 45%), url('../assets/images/hotel3.png');
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .28), transparent 45%), url('../assets/optimized/hotel3.webp');
 }
 
 .price-badge {
@@ -1139,7 +1139,7 @@ button {
 }
 
 .offbeat-card--bangus {
-  background-image: url('../assets/images/experiences/gurez-sunrise.png');
+  background-image: url('../assets/optimized/experiences/gurez-sunrise.webp');
 }
 
 .offbeat-card--tosamaidan {
@@ -2351,7 +2351,7 @@ button {
   position: relative;
   overflow: hidden;
   color: #fff;
-  background: url('../assets/images/mapp.png') center 44% / cover no-repeat;
+  background: url('../assets/optimized/mapp.webp') center 44% / cover no-repeat;
 }
 
 .economy-hero__overlay {
@@ -2649,7 +2649,7 @@ button {
   position: relative;
   overflow: hidden;
   color: #fff;
-  background: url('../assets/images/mapp.png') center 44% / cover no-repeat;
+  background: url('../assets/optimized/mapp.webp') center 44% / cover no-repeat;
 }
 
 .premium-hero__overlay {
@@ -2905,7 +2905,7 @@ button {
   position: relative;
   overflow: hidden;
   color: #fff;
-  background: url('../assets/images/mapp.png') center 43% / cover no-repeat;
+  background: url('../assets/optimized/mapp.webp') center 43% / cover no-repeat;
 }
 
 .destination-directory-hero__overlay {
@@ -3132,7 +3132,7 @@ button {
   position: relative;
   overflow: hidden;
   color: #fff;
-  background: url('../assets/images/hotel3.png') center 50% / cover no-repeat;
+  background: url('../assets/optimized/hotel3.webp') center 50% / cover no-repeat;
 }
 
 .offbeat-hero__shade {
@@ -4765,11 +4765,12 @@ button {
   padding: 29px clamp(28px, 4vw, 55px);
   border: 1px solid rgba(199, 163, 91, .32);
   border-radius: 22px;
-  background:
-    linear-gradient(92deg, rgba(4, 24, 16, .92) 0%, rgba(7, 35, 23, .77) 49%, rgba(6, 29, 19, .32) 100%),
-    url('../assets/images/shop home.png') center / cover no-repeat;
+  background: #073019;
   box-shadow: 0 16px 34px rgba(9, 38, 26, .16);
 }
+
+.kashmir-shop__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.kashmir-shop__layout::after { content: ''; position: absolute; inset: 0; background: linear-gradient(92deg, rgba(4, 24, 16, .92) 0%, rgba(7, 35, 23, .77) 49%, rgba(6, 29, 19, .32) 100%); pointer-events: none; }
 
 .kashmir-shop__copy {
   position: relative;
@@ -5147,14 +5148,13 @@ button {
   overflow: hidden;
   border: 1px solid rgba(226, 189, 102, .38);
   border-radius: 12px;
-  background-image:
-    linear-gradient(to top, rgba(2, 16, 17, .96) 0%, rgba(3, 19, 19, .65) 36%, rgba(0, 0, 0, .04) 72%),
-    var(--experience-image);
-  background-size: cover;
-  background-position: center;
+  background: #102d25;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
+
+.signature-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.signature-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(2, 16, 17, .96) 0%, rgba(3, 19, 19, .65) 36%, rgba(0, 0, 0, .04) 72%); pointer-events: none; }
 
 .signature-card:hover {
   transform: translateY(-5px);
@@ -5164,6 +5164,7 @@ button {
 
 .signature-card__content {
   position: absolute;
+  z-index: 1;
   left: 13px;
   right: 13px;
   bottom: 12px;
@@ -6227,7 +6228,7 @@ button {
   position: relative;
   overflow: hidden;
   color: #fff;
-  background: linear-gradient(105deg, rgba(90, 22, 43, .91), rgba(157, 80, 88, .62), rgba(47, 37, 71, .86)), url('../assets/images/mapp.png') center 44% / cover no-repeat;
+  background: linear-gradient(105deg, rgba(90, 22, 43, .91), rgba(157, 80, 88, .62), rgba(47, 37, 71, .86)), url('../assets/optimized/mapp.webp') center 44% / cover no-repeat;
 }
 
 .honeymoon-packages-hero .container {
@@ -7109,7 +7110,7 @@ button {
 
 .royale-hero {
   color: #fff;
-  background: linear-gradient(100deg, rgba(45, 19, 62, .88), rgba(106, 58, 134, .58), rgba(37, 18, 50, .82)), url('../assets/images/mapp.png') center 44% / cover no-repeat;
+  background: linear-gradient(100deg, rgba(45, 19, 62, .88), rgba(106, 58, 134, .58), rgba(37, 18, 50, .82)), url('../assets/optimized/mapp.webp') center 44% / cover no-repeat;
 }
 
 .royale-hero .container {
@@ -7367,7 +7368,7 @@ button {
   border: 1px solid rgba(221, 183, 92, .55);
   border-radius: 15px;
   color: #fff;
-  background: linear-gradient(90deg, rgba(3, 35, 30, .96), rgba(7, 66, 47, .84), rgba(7, 44, 35, .45)), url('../assets/images/camping.png') center / cover;
+  background: linear-gradient(90deg, rgba(3, 35, 30, .96), rgba(7, 66, 47, .84), rgba(7, 44, 35, .45)), url('../assets/optimized/camping.webp') center / cover;
   box-shadow: 0 12px 25px rgba(8, 49, 33, .17);
 }
 
@@ -7442,7 +7443,7 @@ button {
 .adventure-purpose.adventure-discovery {
   display: block;
   padding: clamp(24px, 3vw, 38px);
-  background: linear-gradient(110deg, rgba(3, 35, 30, .96), rgba(7, 55, 42, .88)), url('../assets/images/camping.png') center / cover;
+  background: linear-gradient(110deg, rgba(3, 35, 30, .96), rgba(7, 55, 42, .88)), url('../assets/optimized/camping.webp') center / cover;
 }
 
 .adventure-discovery .adventure-purpose__content {
@@ -7517,7 +7518,7 @@ button {
 
 .adventure-hero {
   color: #fff;
-  background: linear-gradient(96deg, rgba(16, 50, 36, .88), rgba(41, 87, 49, .58), rgba(30, 49, 40, .7)), url('../assets/images/camping.png') center / cover;
+  background: linear-gradient(96deg, rgba(16, 50, 36, .88), rgba(41, 87, 49, .58), rgba(30, 49, 40, .7)), url('../assets/optimized/camping.webp') center / cover;
 }
 
 .adventure-hero .container {
@@ -7845,7 +7846,7 @@ button {
 
 .purpose-hero {
   color: #133c2c;
-  background: linear-gradient(90deg, rgba(250, 250, 244, .95), rgba(250, 250, 244, .5), rgba(250, 250, 244, .88)), url('../assets/images/mapp.png') center 44% / cover no-repeat;
+  background: linear-gradient(90deg, rgba(250, 250, 244, .95), rgba(250, 250, 244, .5), rgba(250, 250, 244, .88)), url('../assets/optimized/mapp.webp') center 44% / cover no-repeat;
 }
 
 .purpose-hero .container {
@@ -8336,7 +8337,7 @@ button {
 .care-card { border: 0; border-top: 5px solid var(--care-accent, #1d8a62); background: linear-gradient(145deg, #fff, var(--care-soft, #edf7f0)); box-shadow: 0 10px 24px rgba(20,67,47,.12); }.care-card::before { content: ""; position: absolute; right: -35px; bottom: -48px; width: 120px; height: 120px; border-radius: 50%; background: var(--care-orb, rgba(34,145,94,.14)); }.care-card:hover { box-shadow: 0 18px 31px rgba(20,67,47,.2); }.care-card > span { z-index: 1; background: var(--care-accent, #1d8a62); box-shadow: 0 4px 10px rgba(0,0,0,.14); }.care-card > i { position: relative; z-index: 1; background: linear-gradient(135deg, var(--care-accent, #1d8a62), var(--care-deep, #125b41)); color: #fff8dc; box-shadow: 0 9px 18px var(--care-orb, rgba(34,145,94,.25)); }.care-card h3 { position: relative; z-index: 1; color: var(--care-deep, #125b41); }.care-card ul { position: relative; z-index: 1; }.care-card li::marker { color: var(--care-accent, #1d8a62); }.care-card footer { position: relative; z-index: 1; background: rgba(255,255,255,.62); color: var(--care-deep, #125b41); }.care-card:nth-child(1) { --care-accent:#da5650; --care-deep:#9d302c; --care-soft:#fff0ec; --care-orb:rgba(218,86,80,.18); }.care-card:nth-child(2) { --care-accent:#2e7ac2; --care-deep:#1d578e; --care-soft:#edf6ff; --care-orb:rgba(46,122,194,.18); }.care-card:nth-child(3) { --care-accent:#5c8a54; --care-deep:#3f6839; --care-soft:#eff7ed; --care-orb:rgba(92,138,84,.2); }.care-card:nth-child(4) { --care-accent:#8a54a0; --care-deep:#643877; --care-soft:#f8effc; --care-orb:rgba(138,84,160,.18); }.care-card:nth-child(5) { --care-accent:#0c8c92; --care-deep:#09666c; --care-soft:#e9fafa; --care-orb:rgba(12,140,146,.17); }.care-card:nth-child(6) { --care-accent:#cf7f26; --care-deep:#995614; --care-soft:#fff5e7; --care-orb:rgba(207,127,38,.19); }.care-card:nth-child(7) { --care-accent:#1b9a6b; --care-deep:#126b4a; --care-soft:#eaf8f0; --care-orb:rgba(27,154,107,.18); }.care-card:nth-child(8) { --care-accent:#b45a73; --care-deep:#803848; --care-soft:#fff0f4; --care-orb:rgba(180,90,115,.17); }.care-support { background: linear-gradient(105deg, #063b2d, #11714c 52%, #0c4e39); }.care-support .container > div { background: rgba(255,255,255,.04); box-shadow: inset 0 0 24px rgba(236,199,102,.06); }.care-support aside { background: linear-gradient(135deg, #c58c25, #936116); box-shadow: 0 12px 23px rgba(4,45,30,.22); }.care-support aside p, .care-support aside span, .care-support aside a, .care-support aside a i { color: #fff9e8; }
 
 /* Experience marketplace */
-.experiences-page { background: #f8f8f4; }.experiences-hero { color: #fff; background: linear-gradient(95deg, rgba(4,33,46,.93), rgba(10,69,66,.64), rgba(3,40,35,.47)), url('../assets/images/experiences/sunset-shikara.png') center / cover; }.experiences-hero__content { min-height: 380px; display: grid; align-content: center; max-width: 1220px; }.experiences-hero p { margin: 0; color: #d7e88d; font-family: "Cormorant Garamond", serif; font-size: 28px; font-style: italic; }.experiences-hero h1 { max-width: 690px; margin: 6px 0 20px; font-family: "Cormorant Garamond", serif; font-size: clamp(44px, 5.5vw, 72px); line-height: .86; }.experiences-hero h1 span { color: #cce080; }.experiences-hero__content > div { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; max-width: 1000px; }.experiences-hero__content > div span { display: grid; grid-template-columns: 33px 1fr; gap: 3px 7px; align-items: center; color: #eaf2ed; font-size: 8px; line-height: 1.35; }.experiences-hero__content > div i { grid-row: 1 / 3; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: #d6e88b; font-size: 13px; }.experiences-hero__content > div b { color: #fff; font-size: 9px; text-transform: uppercase; }.experiences-directory { padding-block: 38px 50px; }.experience-section { margin-top: 18px; padding: 19px; border: 1px solid #e3e6df; border-radius: 16px; background: #fff; box-shadow: 0 9px 20px rgba(13,54,45,.07); }.experience-section:first-child { margin-top: 0; }.experience-section header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 15px; }.experience-section header > div { display: grid; grid-template-columns: auto 1fr; gap: 2px 9px; align-items: center; }.experience-section header span { grid-row: 1 / 3; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #1b6948; color: #fff; font-size: 10px; font-weight: 800; }.experience-section header h2 { margin: 0; color: #204f3c; font-family: "Cormorant Garamond", serif; font-size: 30px; line-height: .8; text-transform: uppercase; }.experience-section header p { margin: 0; color: #66766c; font-size: 9px; }.experience-section header > a { color: #236744; font-size: 9px; font-weight: 800; }.experience-section header > a i { display: inline-grid; width: 22px; height: 22px; margin-left: 5px; place-items: center; border: 1px solid #b9c6b9; border-radius: 50%; }.experience-card-grid { display: grid; gap: 12px; }.experience-card-grid--five { grid-template-columns: repeat(5,minmax(0,1fr)); }.experience-card-grid--four { grid-template-columns: repeat(4,minmax(0,1fr)); }.experience-card { overflow: hidden; border: 1px solid #e1e5de; border-radius: 10px; background: #fefefd; }.experience-card > div { position: relative; height: 168px; }.experience-card img { width: 100%; height: 100%; object-fit: cover; }.experience-card > div i { position: absolute; top: 8px; left: 8px; display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #246b48; color: #e9e990; font-size: 12px; }.experience-card h3 { margin: 11px 11px 5px; color: #254b3b; font-family: "Cormorant Garamond", serif; font-size: 23px; line-height: .9; }.experience-card p { min-height: 42px; margin: 0 11px 10px; color: #55675c; font-size: 9px; line-height: 1.45; }.experience-card button, .experience-list button { width: calc(100% - 22px); margin: 0 11px 11px; padding: 8px; border: 0; border-radius: 5px; background: #1d613f; color: #fff; font-size: 8px; font-weight: 800; text-transform: uppercase; cursor: pointer; }.experience-card button:hover, .experience-list button:hover { background: #c17a26; }.experience-section--culture header span, .experience-section--culture .experience-card > div i, .experience-section--culture .experience-card button { background: #8c4d17; }.experience-section--culture header h2, .experience-section--culture header > a { color: #82440f; }.experience-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }.experience-section--nature header span, .experience-section--nature .experience-list button { background: #4e8753; }.experience-section--romance header span, .experience-section--romance .experience-list button { background: #bf3f63; }.experience-section--romance header h2, .experience-section--romance header > a { color: #aa3152; }.experience-list { display: grid; gap: 9px; }.experience-list article { display: grid; grid-template-columns: 90px 1fr 78px; gap: 10px; align-items: center; min-height: 82px; padding: 7px; border: 1px solid #e4e8e1; border-radius: 9px; background: #fbfcfa; }.experience-list img { width: 90px; height: 67px; border-radius: 6px; object-fit: cover; }.experience-list h3 { margin: 0 0 3px; color: #26503e; font-family: "Cormorant Garamond", serif; font-size: 20px; }.experience-list p { margin: 0; color: #647267; font-size: 8px; line-height: 1.4; }.experience-list button { width: auto; margin: 0; }.experiences-planner { display: grid; grid-template-columns: 65px 1fr auto; align-items: center; gap: 15px; margin-top: 20px; padding: 18px 24px; border: 1px solid #e0e2dc; border-radius: 14px; background: linear-gradient(110deg, #fbf6e8, #f2f9ed); }.experiences-planner > i { display: grid; width: 56px; height: 56px; place-items: center; border-radius: 50%; background: #d6e889; color: #24553d; font-size: 25px; }.experiences-planner h2 { margin: 0 0 3px; color: #26513c; font-family: "Cormorant Garamond", serif; font-size: 29px; }.experiences-planner p { margin: 0; color: #617164; font-size: 10px; }.experiences-planner a { padding: 11px 16px; border-radius: 999px; background: #1b613f; color: #fff; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+.experiences-page { background: #f8f8f4; }.experiences-hero { color: #fff; background: linear-gradient(95deg, rgba(4,33,46,.93), rgba(10,69,66,.64), rgba(3,40,35,.47)), url('../assets/optimized/experiences/sunset-shikara.webp') center / cover; }.experiences-hero__content { min-height: 380px; display: grid; align-content: center; max-width: 1220px; }.experiences-hero p { margin: 0; color: #d7e88d; font-family: "Cormorant Garamond", serif; font-size: 28px; font-style: italic; }.experiences-hero h1 { max-width: 690px; margin: 6px 0 20px; font-family: "Cormorant Garamond", serif; font-size: clamp(44px, 5.5vw, 72px); line-height: .86; }.experiences-hero h1 span { color: #cce080; }.experiences-hero__content > div { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; max-width: 1000px; }.experiences-hero__content > div span { display: grid; grid-template-columns: 33px 1fr; gap: 3px 7px; align-items: center; color: #eaf2ed; font-size: 8px; line-height: 1.35; }.experiences-hero__content > div i { grid-row: 1 / 3; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: #d6e88b; font-size: 13px; }.experiences-hero__content > div b { color: #fff; font-size: 9px; text-transform: uppercase; }.experiences-directory { padding-block: 38px 50px; }.experience-section { margin-top: 18px; padding: 19px; border: 1px solid #e3e6df; border-radius: 16px; background: #fff; box-shadow: 0 9px 20px rgba(13,54,45,.07); }.experience-section:first-child { margin-top: 0; }.experience-section header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 15px; }.experience-section header > div { display: grid; grid-template-columns: auto 1fr; gap: 2px 9px; align-items: center; }.experience-section header span { grid-row: 1 / 3; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #1b6948; color: #fff; font-size: 10px; font-weight: 800; }.experience-section header h2 { margin: 0; color: #204f3c; font-family: "Cormorant Garamond", serif; font-size: 30px; line-height: .8; text-transform: uppercase; }.experience-section header p { margin: 0; color: #66766c; font-size: 9px; }.experience-section header > a { color: #236744; font-size: 9px; font-weight: 800; }.experience-section header > a i { display: inline-grid; width: 22px; height: 22px; margin-left: 5px; place-items: center; border: 1px solid #b9c6b9; border-radius: 50%; }.experience-card-grid { display: grid; gap: 12px; }.experience-card-grid--five { grid-template-columns: repeat(5,minmax(0,1fr)); }.experience-card-grid--four { grid-template-columns: repeat(4,minmax(0,1fr)); }.experience-card { overflow: hidden; border: 1px solid #e1e5de; border-radius: 10px; background: #fefefd; }.experience-card > div { position: relative; height: 168px; }.experience-card img { width: 100%; height: 100%; object-fit: cover; }.experience-card > div i { position: absolute; top: 8px; left: 8px; display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #246b48; color: #e9e990; font-size: 12px; }.experience-card h3 { margin: 11px 11px 5px; color: #254b3b; font-family: "Cormorant Garamond", serif; font-size: 23px; line-height: .9; }.experience-card p { min-height: 42px; margin: 0 11px 10px; color: #55675c; font-size: 9px; line-height: 1.45; }.experience-card button, .experience-list button { width: calc(100% - 22px); margin: 0 11px 11px; padding: 8px; border: 0; border-radius: 5px; background: #1d613f; color: #fff; font-size: 8px; font-weight: 800; text-transform: uppercase; cursor: pointer; }.experience-card button:hover, .experience-list button:hover { background: #c17a26; }.experience-section--culture header span, .experience-section--culture .experience-card > div i, .experience-section--culture .experience-card button { background: #8c4d17; }.experience-section--culture header h2, .experience-section--culture header > a { color: #82440f; }.experience-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }.experience-section--nature header span, .experience-section--nature .experience-list button { background: #4e8753; }.experience-section--romance header span, .experience-section--romance .experience-list button { background: #bf3f63; }.experience-section--romance header h2, .experience-section--romance header > a { color: #aa3152; }.experience-list { display: grid; gap: 9px; }.experience-list article { display: grid; grid-template-columns: 90px 1fr 78px; gap: 10px; align-items: center; min-height: 82px; padding: 7px; border: 1px solid #e4e8e1; border-radius: 9px; background: #fbfcfa; }.experience-list img { width: 90px; height: 67px; border-radius: 6px; object-fit: cover; }.experience-list h3 { margin: 0 0 3px; color: #26503e; font-family: "Cormorant Garamond", serif; font-size: 20px; }.experience-list p { margin: 0; color: #647267; font-size: 8px; line-height: 1.4; }.experience-list button { width: auto; margin: 0; }.experiences-planner { display: grid; grid-template-columns: 65px 1fr auto; align-items: center; gap: 15px; margin-top: 20px; padding: 18px 24px; border: 1px solid #e0e2dc; border-radius: 14px; background: linear-gradient(110deg, #fbf6e8, #f2f9ed); }.experiences-planner > i { display: grid; width: 56px; height: 56px; place-items: center; border-radius: 50%; background: #d6e889; color: #24553d; font-size: 25px; }.experiences-planner h2 { margin: 0 0 3px; color: #26513c; font-family: "Cormorant Garamond", serif; font-size: 29px; }.experiences-planner p { margin: 0; color: #617164; font-size: 10px; }.experiences-planner a { padding: 11px 16px; border-radius: 999px; background: #1b613f; color: #fff; font-size: 9px; font-weight: 800; text-transform: uppercase; }
 @media (max-width: 1000px) { .experience-card-grid--five { grid-template-columns: repeat(3,minmax(0,1fr)); }.experience-card-grid--four { grid-template-columns: repeat(2,minmax(0,1fr)); }.experiences-hero__content > div { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 620px; }.experience-card > div { height: 185px; } }
 @media (max-width: 620px) { .experiences-hero__content { min-height: 390px; padding: 32px 22px; }.experiences-hero p { font-size: 24px; }.experiences-hero h1 { font-size: 46px; }.experiences-hero__content > div { gap: 10px; }.experiences-hero__content > div span { grid-template-columns: 28px 1fr; font-size: 7px; }.experience-section { padding: 14px; }.experience-section header { align-items: flex-start; }.experience-section header > a { max-width: 95px; text-align: right; font-size: 8px; }.experience-card-grid--five, .experience-card-grid--four { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }.experience-card > div { height: 132px; }.experience-card h3 { font-size: 21px; }.experience-card p { min-height: 56px; font-size: 8px; }.experience-split { grid-template-columns: 1fr; gap: 0; }.experience-list article { grid-template-columns: 76px 1fr 66px; gap: 8px; }.experience-list img { width: 76px; height: 64px; }.experience-list h3 { font-size: 18px; }.experience-list button { padding: 7px 3px; font-size: 7px; }.experiences-planner { grid-template-columns: 1fr; justify-items: center; padding: 21px; text-align: center; } }
 @media (max-width: 370px) { .experience-card-grid--five, .experience-card-grid--four { grid-template-columns: 1fr; }.experience-card > div { height: 190px; }.experiences-hero h1 { font-size: 40px; } }
@@ -8381,7 +8382,7 @@ button {
 .marketplace-nav { display: flex; justify-content: center; gap: clamp(18px, 3vw, 54px); width: min(1180px, calc(100% - 40px)); min-height: 42px; margin: 0 auto; padding: 0; border-top: 1px solid #efeee9; }
 .marketplace-nav a { display: grid; align-items: center; padding: 3px 0; border: 0; color: #1b3b2e; font-size: 9px; font-weight: 800; white-space: nowrap; }
 .marketplace-nav a::after { bottom: 0; background: #c49331; }
-.market-hero { position: relative; min-height: 380px; overflow: hidden; color: #123a2c; background: linear-gradient(90deg, rgba(251,249,241,.98) 0%, rgba(250,248,239,.9) 35%, rgba(250,247,238,.22) 58%, rgba(5,43,29,.13)), url('../assets/images/marketplace.png') 73% 50% / cover no-repeat; }
+.market-hero { position: relative; min-height: 380px; overflow: hidden; color: #123a2c; background: linear-gradient(90deg, rgba(251,249,241,.98) 0%, rgba(250,248,239,.9) 35%, rgba(250,247,238,.22) 58%, rgba(5,43,29,.13)), url('../assets/optimized/marketplace.webp') 73% 50% / cover no-repeat; }
 .market-hero::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 90px; background: linear-gradient(transparent, rgba(251,250,246,.36)); pointer-events: none; }
 .market-hero__inner { position: relative; z-index: 1; min-height: 322px; display: grid; grid-template-columns: minmax(300px, .8fr) 1fr; align-items: center; }
 .market-hero__copy { padding: 36px 0 78px; max-width: 486px; }
@@ -8396,10 +8397,10 @@ button {
 .market-hero__promises { position: absolute; z-index: 2; bottom: 14px; left: 50%; display: grid; grid-template-columns: repeat(4, 1fr); width: min(720px, calc(100% - 40px)); overflow: hidden; border: 1px solid rgba(10,72,50,.14); border-radius: 12px; background: rgba(255,255,252,.92); box-shadow: 0 12px 25px rgba(8,55,38,.16); transform: translateX(-50%); }
 .market-hero__promises span { display: grid; grid-template-columns: 29px 1fr; column-gap: 7px; align-items: center; min-height: 58px; padding: 8px 12px; border-right: 1px solid #e3e5df; }.market-hero__promises span:last-child { border: 0; }.market-hero__promises i { grid-row: 1 / 3; color: #0f6746; font-size: 19px; }.market-hero__promises b, .market-hero__promises small { display: block; font-size: 8px; line-height: 1.25; }.market-hero__promises b { color: #153e2f; }.market-hero__promises small { color: #6b776d; }
 .market-categories { padding: 27px 0 20px; background: #fbfaf6; }.market-category-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(89px, 1fr); gap: 10px; overflow-x: auto; padding: 3px 1px 10px; scrollbar-width: thin; scrollbar-color: #c5b078 transparent; }.market-category-track::-webkit-scrollbar { height: 5px; }.market-category-track::-webkit-scrollbar-thumb { background: #c5b078; border-radius: 9px; }
-.marketplace-page .shop-category { min-height: 109px; gap: 6px; padding: 4px 3px; border: 0; background: transparent; color: #264434; font-size: 8px; font-weight: 800; white-space: normal; }.marketplace-page .shop-category:hover, .marketplace-page .shop-category.active { color: #0d603e; background: transparent; }.market-category__image { display: block; width: 65px; height: 65px; border: 1px solid #e5dfd2; border-radius: 50%; background: #eee center / cover no-repeat; box-shadow: 0 5px 11px rgba(31,56,39,.08); transition: transform .2s ease, box-shadow .2s ease; }.shop-category:hover .market-category__image, .shop-category.active .market-category__image { outline: 3px solid #e6c56d; outline-offset: 2px; box-shadow: 0 7px 15px rgba(53,77,57,.16); transform: translateY(-2px); }.market-category__image--walnut { background-image: url('../assets/images/walnut-box.jpg'); }.market-category__image--almond { background-image: url('../assets/images/dry-fruits.jpg'); }.market-category__image--saffron { background-image: url('../assets/images/saffron.jpg'); }.market-category__image--kahwa { background-image: url('../assets/images/kahwa.jpg'); }.market-category__image--pashmina { background-image: url('../assets/images/pashmina.jpg'); }.market-category__image--pheran { background-image: url('../assets/images/pheran.jpg'); }.market-category__image--papier { background-image: url('../assets/images/papier-mache.jpg'); }.market-category__image--gift { background-image: url('../assets/images/shop home.png'); }
+.marketplace-page .shop-category { min-height: 109px; gap: 6px; padding: 4px 3px; border: 0; background: transparent; color: #264434; font-size: 8px; font-weight: 800; white-space: normal; }.marketplace-page .shop-category:hover, .marketplace-page .shop-category.active { color: #0d603e; background: transparent; }.market-category__image { display: block; width: 65px; height: 65px; border: 1px solid #e5dfd2; border-radius: 50%; background: #eee center / cover no-repeat; box-shadow: 0 5px 11px rgba(31,56,39,.08); transition: transform .2s ease, box-shadow .2s ease; }.shop-category:hover .market-category__image, .shop-category.active .market-category__image { outline: 3px solid #e6c56d; outline-offset: 2px; box-shadow: 0 7px 15px rgba(53,77,57,.16); transform: translateY(-2px); }.market-category__image--walnut { background-image: url('../assets/images/walnut-box.jpg'); }.market-category__image--almond { background-image: url('../assets/images/dry-fruits.jpg'); }.market-category__image--saffron { background-image: url('../assets/images/saffron.jpg'); }.market-category__image--kahwa { background-image: url('../assets/images/kahwa.jpg'); }.market-category__image--pashmina { background-image: url('../assets/images/pashmina.jpg'); }.market-category__image--pheran { background-image: url('../assets/images/pheran.jpg'); }.market-category__image--papier { background-image: url('../assets/images/papier-mache.jpg'); }.market-category__image--gift { background-image: url('../assets/optimized/shop home.webp'); }
 .market-products { padding: 20px 0 39px; background: #fbfaf6; }.market-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 15px; }.market-section-heading h2 { margin: 0; color: #193e30; font-family: "Cormorant Garamond", serif; font-size: clamp(34px, 3.4vw, 46px); line-height: .85; }.market-section-heading > div > span { display: block; margin-top: 5px; color: #866b38; font-family: "Cormorant Garamond", serif; font-size: 18px; letter-spacing: .02em; }.marketplace-page .shop-view-all { padding: 8px 0; color: #123e2d; font-size: 10px; }.marketplace-page .shop-view-all i { margin-left: 6px; color: #b17d1c; }
 .marketplace-page .product-track { grid-auto-columns: minmax(186px, 1fr); gap: 15px; padding: 4px 2px 13px; }.marketplace-page .product-card { border: 1px solid #e3e3dc; border-radius: 9px; box-shadow: 0 9px 18px rgba(31,54,39,.08); }.marketplace-page .product-card__image { height: 174px; }.marketplace-page .product-card__image img { transition: transform .35s ease; }.marketplace-page .product-card:hover .product-card__image img { transform: scale(1.05); }.market-product-tag { position: absolute; bottom: 8px; left: 8px; padding: 4px 7px; border-radius: 999px; background: rgba(6,55,38,.87); color: #fff; font-size: 7px; font-weight: 700; }.marketplace-page .wish-btn { width: 30px; height: 30px; border: 0; box-shadow: 0 4px 10px rgba(0,0,0,.13); }.marketplace-page .product-card__body { padding: 10px 10px 12px; }.marketplace-page .product-card__body > p { margin: 0 0 3px; color: #aa7a22; font-size: 7px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }.marketplace-page .product-card h3 { min-height: auto; margin: 0 0 5px; color: #173e2e; font-family: "Cormorant Garamond", serif; font-size: 23px; line-height: .9; }.marketplace-page .rating { display: flex; align-items: center; gap: 5px; margin: 0 0 9px; color: #c18d23; font-size: 9px; letter-spacing: 0; }.marketplace-page .rating span { margin-left: auto; color: #718076; font-size: 7px; }.marketplace-page .add-cart { min-height: 33px; border: 0; border-radius: 5px; background: #07452f; color: #fff; font-size: 9px; }.marketplace-page .add-cart i { margin-right: 5px; }.marketplace-page .add-cart:hover { background: #b77f1f; }.marketplace-page .product-nav { top: 41%; width: 31px; height: 31px; border-color: #dfdfd8; color: #124a35; }.marketplace-page .product-nav--prev { left: -14px; }.marketplace-page .product-nav--next { right: -14px; }
-.market-hampers { position: relative; overflow: hidden; color: #fff6d8; background: linear-gradient(95deg, rgba(4,48,33,.98), rgba(6,57,38,.9) 60%, rgba(3,41,29,.94)), url('../assets/images/shop home.png') 88% 50% / cover; }.market-hampers::before, .market-hampers::after { content: ""; position: absolute; width: 210px; height: 210px; border: 1px solid rgba(233,194,91,.35); border-radius: 50%; }.market-hampers::before { left: -100px; bottom: -135px; }.market-hampers::after { top: -135px; right: -85px; }.market-hampers__inner { position: relative; z-index: 1; min-height: 204px; display: grid; grid-template-columns: 1.2fr 1.4fr auto; align-items: center; gap: 26px; }.market-hampers__copy h2 { margin: 0; color: #efcb70; font-family: "Cormorant Garamond", serif; font-size: clamp(35px, 3.6vw, 51px); line-height: .86; }.market-hampers__copy > span { color: #f8f2e5; font-family: "Cormorant Garamond", serif; font-size: 23px; font-style: italic; }.market-hampers .market-overline { color: #f2d57d; }.market-hampers__occasions { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 10px 19px; }.market-hampers__occasions span { display: flex; align-items: center; gap: 8px; color: #fff8e8; font-size: 9px; font-weight: 700; }.market-hampers__occasions i { color: #f1c75a; font-size: 16px; }
+.market-hampers { position: relative; overflow: hidden; color: #fff6d8; background: linear-gradient(95deg, rgba(4,48,33,.98), rgba(6,57,38,.9) 60%, rgba(3,41,29,.94)), url('../assets/optimized/shop home.webp') 88% 50% / cover; }.market-hampers::before, .market-hampers::after { content: ""; position: absolute; width: 210px; height: 210px; border: 1px solid rgba(233,194,91,.35); border-radius: 50%; }.market-hampers::before { left: -100px; bottom: -135px; }.market-hampers::after { top: -135px; right: -85px; }.market-hampers__inner { position: relative; z-index: 1; min-height: 204px; display: grid; grid-template-columns: 1.2fr 1.4fr auto; align-items: center; gap: 26px; }.market-hampers__copy h2 { margin: 0; color: #efcb70; font-family: "Cormorant Garamond", serif; font-size: clamp(35px, 3.6vw, 51px); line-height: .86; }.market-hampers__copy > span { color: #f8f2e5; font-family: "Cormorant Garamond", serif; font-size: 23px; font-style: italic; }.market-hampers .market-overline { color: #f2d57d; }.market-hampers__occasions { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 10px 19px; }.market-hampers__occasions span { display: flex; align-items: center; gap: 8px; color: #fff8e8; font-size: 9px; font-weight: 700; }.market-hampers__occasions i { color: #f1c75a; font-size: 16px; }
 .market-collections { padding: 42px 0; background: #fffefa; }.market-collection-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }.market-collection-card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: end; min-height: 184px; padding: 17px; overflow: hidden; border-radius: 8px; background: #1a4936 center / cover; color: #fff; box-shadow: 0 9px 18px rgba(28,48,37,.11); }.market-collection-card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(3,37,25,.93), rgba(3,37,25,.05) 75%); }.market-collection-card:hover { color: #fff8e5; }.market-collection-card span { color: #f1d175; font-size: 8px; font-weight: 700; }.market-collection-card h3 { margin: 3px 0 12px; font-family: "Cormorant Garamond", serif; font-size: 29px; line-height: .82; }.market-collection-card b { align-self: flex-start; padding: 7px 11px; border-radius: 99px; background: #e5bd58; color: #173b2c; font-size: 8px; }.market-collection-card--dry { background-image: url('../assets/images/dry-fruits.jpg'); }.market-collection-card--food { background-image: url('../assets/images/kahwa.jpg'); }.market-collection-card--apparel { background-image: url('../assets/images/pashmina.jpg'); }.market-collection-card--craft { background-image: url('../assets/images/papier-mache.jpg'); }
 .market-benefits { margin: 0; padding: 16px 0; border: 0; border-top: 1px solid #e7e5dc; border-radius: 0; background: #f7f5ed; }.market-benefits__grid { display: grid; grid-template-columns: repeat(5, 1fr); }.marketplace-page .market-benefits article { min-height: 48px; padding: 0 14px; border-color: #deded6; }.marketplace-page .market-benefits i { color: #b7811e; font-size: 20px; }.marketplace-page .market-benefits strong { color: #1c4835; font-size: 9px; }.marketplace-page .market-benefits span { color: #647168; font-size: 7px; }
 .market-newsletter { padding: 19px 0; color: #fffaf0; background: linear-gradient(100deg, #053d2b, #075237); }.market-newsletter .newsletter__grid { grid-template-columns: 1.25fr 1fr auto; gap: 26px; align-items: center; }.market-newsletter h2 { margin: 0 0 3px; color: #f1d477; font-family: "Cormorant Garamond", serif; font-size: 28px; line-height: .95; }.market-newsletter p:not(.market-overline) { margin: 0; color: #dce8df; font-size: 8px; }.market-newsletter .market-overline { margin-bottom: 3px; color: #f2d57c; font-size: 8px; }.market-newsletter form { display: flex; min-width: 0; }.market-newsletter input { min-width: 0; flex: 1; height: 37px; padding: 0 12px; border: 0; border-radius: 6px 0 0 6px; outline: none; font-size: 9px; }.market-newsletter .market-gold-button { min-height: 37px; border-radius: 0 6px 6px 0; box-shadow: none; }.market-newsletter .socials { display: flex; align-items: center; gap: 7px; white-space: nowrap; }.market-newsletter .socials span { margin-right: 3px; color: #f6e2a7; font-size: 8px; font-weight: 700; }.market-newsletter .socials a { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: 10px; }.market-newsletter .socials a:hover { background: #d9ac44; color: #12402e; }

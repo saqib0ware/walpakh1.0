@@ -1624,7 +1624,7 @@ button { cursor: pointer; }
   color: #fff;
   background:
     linear-gradient(90deg, rgba(7,34,27,.56), rgba(7,34,27,.18)),
-    url('../assets/images/mapp.png') center 55% / cover no-repeat;
+    url('../assets/optimized/mapp.webp') center 55% / cover no-repeat;
 }
 .customize-hero::after {
   content: "";
